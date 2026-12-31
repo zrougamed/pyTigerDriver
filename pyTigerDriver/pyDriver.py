@@ -325,6 +325,9 @@ class GSQL_Client(object):
         def __handle__interactive(reader):
 
             res = []
+            self.ExceptionDetected = False
+            self.ExceptionCode = ""
+            self.ExceptionText = ""
 
             for line in reader:
 
@@ -335,7 +338,7 @@ class GSQL_Client(object):
                     ret = int(ret)
                     if ret != 0:
                         self.ExceptionDetected = True
-                        # raise ExceptionCodeRet(ret)
+                        self.ExceptionCode = ret
                 elif line.startswith(PREFIX_INTERACT):
                     _, it, ik = line.split(",", 2)
                     if it in {"DecryptQb", "AlterPasswordQb", "CreateUserQb", "CreateTokenQb", "ClearStoreQb"} \
@@ -359,6 +362,8 @@ class GSQL_Client(object):
                     if out:
                         print(line)
                     res.append(line)
+            if self.ExceptionDetected:
+                self.ExceptionText = "\n".join(res)
             return res
 
         return self._request(url, content, __handle__interactive)

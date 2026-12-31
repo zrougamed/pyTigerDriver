@@ -14,6 +14,10 @@ pip install pyTigerDriver
 
 ## Usage
 
+After a query returns a non-zero GSQL return code, inspect `client.ExceptionDetected`,
+`client.ExceptionCode` and `client.ExceptionText` for the status and server output.
+The query still returns the output lines. A successful query clears the previous error.
+
 
 > **Architecture:** You can instatiate any **Interface [GSQL or REST]** in the **pyTigerDriver** seperately.
 
